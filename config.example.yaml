@@ -1,0 +1,35 @@
+smtp:
+  addr: ":2525"
+  domain: "smtp2cf.local"
+  read_timeout: 30s
+  write_timeout: 30s
+  max_message_bytes: 26214400   # 25 MiB
+  max_recipients: 50
+  tls_cert: ""                  # path to PEM cert to enable STARTTLS
+  tls_key: ""
+  allow_insecure_auth: true     # set false once TLS cert is configured
+
+backend:
+  type: dev                     # dev | cloudflare
+
+cloudflare:
+  endpoint: "https://api.cloudflare.com/client/v4"
+  account_id: ""                # or set CF_ACCOUNT_ID
+  api_token: ""                 # or set CF_API_TOKEN
+  timeout: 30s
+
+dev:
+  maildrop_dir: "./maildrop"
+
+db:
+  path: "./smtp2cf.db"
+
+security:
+  allowed_from_domains:         # MAIL FROM domain whitelist; empty = allow all
+    - mail.example.com
+  rate_limit_per_min: 60
+  rate_limit_window: 1m
+
+log:
+  level: info                   # debug | info | warn | error
+  format: json                  # json | text

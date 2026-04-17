@@ -1,0 +1,19 @@
+services:
+  smtp2cf:
+    build: .
+    image: ghcr.io/broven/smtp2cf:latest
+    restart: unless-stopped
+    ports:
+      - "2525:2525"
+    environment:
+      BACKEND: cloudflare
+      CF_ACCOUNT_ID: ${CF_ACCOUNT_ID}
+      CF_API_TOKEN: ${CF_API_TOKEN}
+      ALLOWED_FROM_DOMAINS: ${ALLOWED_FROM_DOMAINS:-}
+      SMTP_USERS: ${SMTP_USERS}
+      LOG_LEVEL: info
+      LOG_FORMAT: json
+    volumes:
+      - smtp2cf-data:/app/data
+volumes:
+  smtp2cf-data:

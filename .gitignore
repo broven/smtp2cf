@@ -30,3 +30,9 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# smtp2cf runtime artifacts
+/bin/
+/maildrop/
+*.db
+config.yaml
